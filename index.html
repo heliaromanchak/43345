@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+html,body{
+margin:0;
+font-family:-apple-system;
+background:url("https://i.pinimg.com/736x/09/cc/ea/09ccea3852f7df3723ab4b55a9d60523.jpg") center/cover fixed;
+}
+
+/* screens */
+.screen{display:none;}
+.active{display:block;}
+
+/* HEADER */
+
+.header{
+text-align:center;
+padding:20px;
+color:white;
+font-weight:600;
+position:relative;
+}
+
+/* cart */
+
+.cartIcon{
+position:absolute;
+right:15px;
+top:20px;
+width:38px;
+height:38px;
+background:rgba(255,255,255,0.3);
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+backdrop-filter:blur(10px);
+}
+
+.badge{
+position:absolute;
+top:-5px;
+right:-5px;
+background:black;
+color:white;
+border-radius:50%;
+font-size:12px;
+padding:2px 6px;
+}
+
+/* search */
+
+.search{
+margin-top:10px;
+padding:12px;
+border-radius:12px;
+background:rgba(255,255,255,0.3);
+backdrop-filter:blur(10px);
+}
+
+/* grid */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+padding:15px;
+}
+
+/* cards */
+
+.card{
+background:white;
+border-radius:20px;
+padding:15px;
+text-align:center;
+cursor:pointer;
+}
+
+.card img{
+width:100%;
+height:140px;
+object-fit:contain;
+}
+
+.desc{
+color:#b03a6b;
+font-size:13px;
+margin-top:8px;
+}
+
+/* cart grid */
+
+.cart-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+padding:20px;
+}
+
+.cart-grid img{
+width:85%;
+aspect-ratio:1/1;
+object-fit:contain;
+background:white;
+border-radius:15px;
+padding:10px;
+margin:auto;
+}
+
+/* next */
+
+.next{
+margin:20px;
+padding:15px;
+background:#b03a6b;
+color:white;
+text-align:center;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* success */
+
+.success{
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+background:#ffd6e6;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+display:none;
+}
+
+/* check */
+
+.check{
+font-size:120px;
+color:black;
+}
+
+/* shake */
+
+.shake{
+animation:shake 0.5s infinite;
+}
+
+@keyframes shake{
+0%{transform:scale(1)}
+25%{transform:scale(1.08)}
+50%{transform:scale(0.95)}
+75%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+
+/* flying */
+
+.flying{
+position:fixed;
+z-index:999;
+transition:0.7s ease;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SHOP -->
+
+<div class="screen active" id="shop">
+
+<div class="header">
+<div>Products</div>
+
+<div class="search">🔍 Search products...</div>
+
+<div class="cartIcon" id="cartIcon" onclick="openCart()">🛒
+<span class="badge" id="count">0</span>
+</div>
+</div>
+
+<div class="grid">
+
+<div class="card" onclick="add(this)">
+<img src="https://i.pinimg.com/1200x/57/5d/1e/575d1ecc2752d7fce5583269f7fc20de.jpg">
+<div class="desc">Soft texture and gentle feel</div>
+</div>
+
+<div class="card" onclick="add(this)">
+<img src="https://i.pinimg.com/1200x/8f/8c/3a/8f8c3aa113315d17fda5c9f5a31bcddc.jpg">
+<div class="desc">Light and smooth everyday care</div>
+</div>
+
+<div class="card" onclick="add(this)">
+<img src="https://i.pinimg.com/736x/30/80/fe/3080fef07e42883d360ff6def21d78e8.jpg">
+<div class="desc">Natural glow and softness</div>
+</div>
+
+<div class="card" onclick="add(this)">
+<img src="https://i.pinimg.com/736x/29/fc/d6/29fcd649f2df5497beb56aa67f5bd595.jpg">
+<div class="desc">Refreshing and clean feeling</div>
+</div>
+
+<div class="card" onclick="add(this)">
+<img src="https://i.pinimg.com/736x/78/c0/26/78c0269b5929241a3588d0e390a59374.jpg">
+<div class="desc">Balanced silky touch</div>
+</div>
+
+<div class="card" onclick="add(this)">
+<img src="https://i.pinimg.com/1200x/fd/8c/79/fd8c7919d09e52bd2b0e0ec7c4e5f59c.jpg">
+<div class="desc">Fresh comfort daily</div>
+</div>
+
+<div class="card" onclick="add(this)">
+<img src="https://i.pinimg.com/736x/53/13/f5/5313f551ff441d69ad3465b35b3291a3.jpg">
+<div class="desc">Gentle smooth finish</div>
+</div>
+
+<div class="card" onclick="add(this)">
+<img src="https://i.pinimg.com/736x/da/a1/22/daa1223f9cfc21a3eb82db389180f4c5.jpg">
+<div class="desc">Soft calming effect</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- CART -->
+
+<div class="screen" id="cart">
+
+<div class="header">
+<div></div>
+<div>Shopping Bag</div>
+<div></div>
+</div>
+
+<div class="cart-grid" id="list"></div>
+
+<div class="next" onclick="finish()">Next</div>
+
+</div>
+
+<!-- SUCCESS -->
+
+<div class="success" id="success">
+<div class="check" id="check">✔</div>
+</div>
+
+<script>
+
+let cart=[]
+
+function add(el){
+
+let imgEl = el.querySelector("img")
+let rect = imgEl.getBoundingClientRect()
+
+let clone = imgEl.cloneNode()
+clone.classList.add("flying")
+clone.style.left = rect.left+"px"
+clone.style.top = rect.top+"px"
+clone.style.width = rect.width+"px"
+
+document.body.appendChild(clone)
+
+let cartRect = document.getElementById("cartIcon").getBoundingClientRect()
+
+setTimeout(()=>{
+clone.style.left = cartRect.left+"px"
+clone.style.top = cartRect.top+"px"
+clone.style.width="30px"
+clone.style.opacity="0"
+},50)
+
+setTimeout(()=>clone.remove(),700)
+
+cart.push(imgEl.src)
+document.getElementById("count").innerText=cart.length
+}
+
+function openCart(){
+document.getElementById("shop").classList.remove("active")
+document.getElementById("cart").classList.add("active")
+render()
+}
+
+function render(){
+let list=document.getElementById("list")
+list.innerHTML=""
+cart.forEach(img=>{
+list.innerHTML+=`<img src="${img}">`
+})
+}
+
+function finish(){
+
+let s=document.getElementById("success")
+s.style.display="flex"
+
+let check=document.getElementById("check")
+check.classList.add("shake")
+
+// 🎯 конфетти ИЗ ГАЛОЧКИ
+let rect = check.getBoundingClientRect()
+let x = (rect.left + rect.width/2) / window.innerWidth
+let y = (rect.top + rect.height/2) / window.innerHeight
+
+for(let i=0;i<6;i++){
+setTimeout(()=>{
+confetti({
+particleCount:120,
+spread:100,
+origin:{x:x,y:y}
+})
+},i*200)
+}
+
+}
+
+</script>
+
+</body>
+</html>
